@@ -6,8 +6,7 @@ return {
     vim.g.rustaceanvim = {
       server = {
         cmd = function()
-          local toolchain = vim.fn.trim(vim.fn.system("rustup which rust-analyzer"))
-          return { toolchain }
+          return { vim.fn.trim(vim.fn.system({ "rustup", "which", "--toolchain", "stable", "rust-analyzer" })) }
         end,
         default_settings = {
           ['rust-analyzer'] = {

@@ -9,6 +9,7 @@ return {
       ensure_installed = {
         -- 'stylua',    -- lua
         'shfmt',        -- sh / bash
+        'ruff',         -- python, used when the project's pyproject has [tool.ruff]
         -- 'black',     -- python formatter
         -- 'isort',     -- python imports sorting
         -- 'autoflake', -- python
@@ -30,19 +31,34 @@ return {
     cmd   = { 'ConformInfo' },
     opts  = function()
       local pyproject_root = require('conform.util').root_file({ 'pyproject.toml' })
+
+      -- true when the nearest pyproject.toml has the given section, e.g. "[tool.ruff]"
+      local function pyproject_has(section)
+        return function(self, ctx)
+          local root = pyproject_root(self, ctx)
+          if not root then return false end
+          local f = io.open(root .. '/pyproject.toml')
+          if not f then return false end
+          local text = f:read('*a'); f:close()
+          return text:find(section, 1, true) ~= nil
+        end
+      end
+
       return {
         formatters_by_ft = {
           -- remove autoflake as it keeps removing unused vars in the middle of the code
-          python = { 'isort', 'black' },
+          -- ruff when the project configures it, otherwise isort + black; each gated by condition below
+          python = { 'ruff_organize_imports', 'ruff_format', 'isort', 'black' },
           -- lua    = { 'stylua' }, -- stylua is too aggressive; gf falls back to lua_ls's built-in formatter
           sh     = { 'shfmt' },
           bash   = { 'shfmt' },
           rust   = { 'rustfmt' },
         },
         formatters = {
-          autoflake = { cwd = pyproject_root },
-          isort     = { cwd = pyproject_root },
-          black     = { cwd = pyproject_root },
+          ruff_organize_imports = { condition = pyproject_has('[tool.ruff]') },
+          ruff_format           = { condition = pyproject_has('[tool.ruff]') },
+          isort                 = { cwd = pyproject_root, condition = pyproject_has('[tool.black]') },
+          black                 = { cwd = pyproject_root, condition = pyproject_has('[tool.black]') },
         },
         format_on_save = function(bufnr)
           local enable_fts = {
