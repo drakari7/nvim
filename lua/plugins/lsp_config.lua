@@ -85,6 +85,7 @@ return {
         "jsonls",
         "taplo",
         "ansiblels",
+        "jdtls",
       },
     })
 

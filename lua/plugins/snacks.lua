@@ -4,6 +4,7 @@ return {
   lazy = false,
   keys = {
     { '<leader>nn', function() require('snacks').explorer() end, desc = 'File tree' },
+    { '<leader>nh', function() require('snacks').notifier.show_history() end, desc = 'Notification history' },
   },
   opts = {
     bigfile     = { enabled = true },
