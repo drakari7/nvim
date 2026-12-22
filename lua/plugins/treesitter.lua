@@ -16,6 +16,7 @@ return {
       'rust',
       'python',
       'json',
+      'java',
       'meson',
       'vim',
       'csv',

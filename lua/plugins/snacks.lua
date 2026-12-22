@@ -26,7 +26,7 @@ return {
         { pane = 1, icon = '󰈙', key = 'al',  desc = 'Aliases',        action = ':e ~/.config/zsh/aliasrc',          indent = 2 },
         { pane = 1, icon = '󰆍', key = 'zrc', desc = 'Zshrc',          action = ':e ~/.config/zsh/.zshrc',           indent = 2 },
         { pane = 1, icon = '󰌋', key = 'ss',  desc = 'SSH config',     action = ':e ~/.ssh/config',                  indent = 2 },
-        { pane = 1, icon = '󰊢', key = 'gc',  desc = 'Git config',     action = ':e ~/.gitconfig',                   indent = 2 },
+        { pane = 1, icon = '󰊢', key = 'gc',  desc = 'Git config',     action = ':e ~/.config/git/config',           indent = 2 },
         { pane = 1, icon = '󰍹', key = 'wc',  desc = 'Wezterm config', action = ':e ~/.config/wezterm/wezterm.lua',  indent = 2 },
         { pane = 1, icon = '󰌠', key = 'tp',  desc = 'test.py',        action = ':e ~/random/test.py',               indent = 2 },
         { pane = 1, icon = '󰆍', key = 'tb',  desc = 'test.sh',        action = ':e ~/random/test.sh',               indent = 2 },
