@@ -91,7 +91,7 @@ return {
         "sqlls",
         "bashls",
         "jsonls",
-        "taplo",
+        "tombi",
         "ansiblels",
         "jdtls",
       },
