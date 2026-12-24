@@ -74,6 +74,14 @@ return {
       end,
     })
 
+    -- jdtls itself needs Java 25 to run. Projects still compile for the Java version in their pom.xml
+    local java = vim.fn.globpath('~/.local/jdks,/usr/lib/jvm', '*-25*/bin/java', true, true)[1]
+    if java then
+      vim.lsp.config('jdtls', {
+        cmd_env = { JAVA_HOME = vim.fs.dirname(vim.fs.dirname(java)) },
+      })
+    end
+
     require("mason-lspconfig").setup({
       ensure_installed = {
         "lua_ls",
